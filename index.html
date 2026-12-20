@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Cervejaria Walnut — Do grão ao copo | Conselheiro Lafaiete</title>
+<meta name="description" content="Cervejaria artesanal em Conselheiro Lafaiete-MG. Pilsen medalha de ouro no Brasil Beer Cup 2025, mais de 34 premiações, delivery de chopp e palco de shows. Do grão ao copo, isso é Walnut." />
+<link rel="icon" type="image/png" href="favicon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Cervejaria Walnut — Do grão ao copo" />
+<meta property="og:description" content="Cervejaria artesanal de Conselheiro Lafaiete-MG. Pilsen ouro no Brasil Beer Cup 2025 e mais de 34 premiações." />
+<meta property="og:image" content="assets/og-walnut.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="assets/og-walnut.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#140b05;
+    --bg-2:#1e1006;
+    --panel:#241407;
+    --ink:#f7ead2;
+    --ink-2:#d9c39c;
+    --muted:#b3946b;
+    --amber:#e89b2a;
+    --gold:#f2b544;
+    --deep:#8a4d12;
+    --line:rgba(242,181,68,.22);
+    --shadow:20 10 3;
+    --ease:cubic-bezier(.22,.8,.2,1);
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.locked{overflow:hidden}
+  ::selection{background:var(--amber);color:#1c0f04}
+  a{color:inherit}
+  img{max-width:100%}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+  /* ---------- splash ---------- */
+  #splash{
+    position:fixed;inset:0;z-index:90;background:radial-gradient(120% 90% at 50% 30%,#2b1707 0%,var(--bg) 70%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+    transition:opacity .7s var(--ease),visibility .7s;
+  }
+  #splash.done{opacity:0;visibility:hidden;pointer-events:none}
+  #splash img{width:min(340px,74vw);height:auto;filter:drop-shadow(0 18px 44px rgb(var(--shadow)/.65))}
+  #splash .bar{width:min(300px,68vw);height:3px;background:rgba(242,181,68,.18);border-radius:99px;overflow:hidden}
+  #splash .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--gold));border-radius:99px;transition:width .25s var(--ease)}
+  #splash p{margin:0;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  #splash p b{color:var(--gold);font-weight:600}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;height:64px;
+    display:flex;align-items:center;gap:18px;padding:0 var(--pad);
+    background:linear-gradient(180deg,rgba(16,8,3,.82),rgba(16,8,3,.55) 70%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(242,181,68,.12);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+  .brand img{height:38px;width:auto;flex:none;display:block}
+  .brand .bt{line-height:1.15;border-left:1px solid var(--line);padding-left:12px}
+  .brand .bt span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap;line-height:1.5}
+  nav.main{margin-left:auto;display:flex;gap:30px}
+  nav.main a{
+    text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);
+    padding:12px 2px;position:relative;
+  }
+  nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--gold);transition:right .35s var(--ease)}
+  nav.main a:hover{color:var(--ink)}
+  nav.main a:hover::after{right:0}
+  .btn-wa{
+    white-space:nowrap;
+    margin-left:auto;display:inline-flex;align-items:center;gap:9px;min-height:44px;
+    padding:10px 20px;border-radius:999px;text-decoration:none;
+    background:linear-gradient(180deg,var(--gold),var(--amber));color:#241203;
+    font-size:13px;font-weight:700;letter-spacing:.06em;
+    box-shadow:0 10px 28px rgb(var(--shadow)/.55),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+  }
+  nav.main + .btn-wa{margin-left:6px}
+  .btn-wa:hover{transform:translateY(-1px)}
+  .btn-wa svg{width:18px;height:18px;flex:none}
+  @media (max-width:900px){nav.main{display:none}.brand .bt span{display:none}}
+
+  /* ---------- film ---------- */
+  #film{position:relative;height:380vh;background:var(--bg)}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 80% at 60% 40%,#2b1707,var(--bg) 75%)}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #cv-bg{z-index:1}
+  #cv-fg{z-index:3}
+  .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:0}
+  .wordmark{
+    position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);
+    font-family:"Anton",sans-serif;font-size:25.5vw;line-height:.9;letter-spacing:.01em;
+    color:transparent;-webkit-text-stroke:1.5px rgba(242,181,68,.34);
+    white-space:nowrap;pointer-events:none;user-select:none;
+  }
+  .stage .scrim{
+    position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(14,7,2,.72) 0%,rgba(14,7,2,.28) 38%,transparent 62%),
+      linear-gradient(0deg,rgba(14,7,2,.66) 0%,transparent 34%),
+      linear-gradient(180deg,rgba(14,7,2,.42) 0%,transparent 20%);
+  }
+  .band{
+    position:absolute;z-index:5;left:var(--pad);top:50%;transform:translateY(-50%);
+    width:min(480px,38vw);opacity:0;pointer-events:none;will-change:opacity,transform;
+  }
+  .band.live{pointer-events:auto}
+  .kicker{
+    display:flex;align-items:center;gap:12px;margin:0 0 18px;
+    font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  }
+  .kicker::before{content:"";width:38px;height:1px;background:var(--gold)}
+  .band h1,.band h2{
+    margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(44px,5.6vw,84px);line-height:.98;letter-spacing:.005em;
+    text-shadow:0 6px 34px rgba(10,4,0,.65);
+  }
+  .band h1 em,.band h2 em{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;
+    color:var(--gold);letter-spacing:0;
+  }
+  .band p.lead{margin:20px 0 0;font-size:17px;line-height:1.65;color:var(--ink-2);max-width:42ch;text-shadow:0 2px 16px rgba(10,4,0,.8)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 28px;border-radius:999px;
+    background:linear-gradient(180deg,var(--gold),var(--amber));color:#241203;text-decoration:none;
+    font-size:14px;font-weight:700;letter-spacing:.05em;
+    box-shadow:0 14px 34px rgb(var(--shadow)/.6),inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .25s var(--ease);
+  }
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-primary svg{width:19px;height:19px}
+  .btn-ghost{
+    display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:999px;
+    border:1px solid rgba(247,234,210,.45);color:var(--ink);text-decoration:none;
+    font-size:14px;font-weight:600;letter-spacing:.05em;
+    background:rgba(20,11,5,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:border-color .25s,background .25s;
+  }
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(20,11,5,.45)}
+  .film-ui{
+    position:absolute;z-index:5;right:var(--pad);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.24em;color:var(--muted);
+  }
+  .film-ui .track{width:1px;height:150px;background:rgba(242,181,68,.25);position:relative;overflow:hidden}
+  .film-ui .track i{position:absolute;top:0;left:0;width:100%;height:0;background:var(--gold)}
+  .film-ui .num{color:var(--gold);font-weight:600}
+  .scroll-hint{
+    position:absolute;z-index:5;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-2);
+    text-shadow:0 2px 12px rgba(10,4,0,.9);transition:opacity .4s;
+  }
+  .scroll-hint i{width:1px;height:42px;background:linear-gradient(180deg,var(--gold),transparent);display:block;animation:drip 2.2s var(--ease) infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  #bubbles{position:fixed;inset:0;z-index:40;pointer-events:none}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-block:1px solid var(--line);background:linear-gradient(180deg,#1d0f05,#170b03);
+    overflow:hidden;padding:18px 0;position:relative;z-index:2;
+  }
+  .marquee .rail{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+  .marquee span{
+    font-family:"Anton",sans-serif;font-size:19px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-2);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px;
+  }
+  .marquee span b{color:var(--gold);font-weight:400}
+  .marquee span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section.block{position:relative;padding:clamp(84px,11vw,150px) var(--pad);overflow:hidden}
+  .wrap{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+  .sec-head{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;margin-bottom:clamp(44px,6vw,72px)}
+  .sec-head h2{
+    margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(40px,5.4vw,76px);line-height:.98;
+  }
+  .sec-head h2 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:16.5px;max-width:44ch;justify-self:end}
+  .ghost-word{
+    position:absolute;z-index:1;font-family:"Anton",sans-serif;text-transform:uppercase;white-space:nowrap;
+    font-size:clamp(120px,19vw,300px);line-height:1;color:transparent;
+    -webkit-text-stroke:1px rgba(242,181,68,.13);pointer-events:none;user-select:none;
+  }
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* estilos — scroll lateral pinado: rolar para baixo desliza pelas garrafas */
+  @property --w-bg{syntax:"<color>";inherits:true;initial-value:#7a5216}
+  @property --w-glow{syntax:"<color>";inherits:true;initial-value:#c9973f}
+  @property --w-ink{syntax:"<color>";inherits:true;initial-value:#fff3d9}
+  @property --w-muted{syntax:"<color>";inherits:true;initial-value:#f0d7a8}
+  @property --w-accent{syntax:"<color>";inherits:true;initial-value:#ffd98a}
+  #estilos{
+    --w-bg:#7a5216;--w-glow:#c9973f;--w-ink:#fff3d9;--w-muted:#f0d7a8;--w-accent:#ffd98a;
+    padding:clamp(84px,11vw,140px) 0 0;color:var(--w-ink);
+    background:var(--w-bg);overflow:visible;
+  }
+  .estilos-wrap{padding-inline:var(--pad)}
+  #estilos .sec-head{margin-bottom:0}
+  #estilos .sec-head h2 em{color:var(--w-accent)}
+  #estilos .sec-head p{color:var(--w-muted)}
+  #estilos .kicker{color:var(--w-accent)}
+  #estilos .kicker::before{background:var(--w-accent)}
+  .estilos-track{position:relative;height:520vh;margin-top:clamp(10px,2vw,26px)}
+  .estilos-pin{
+    position:sticky;top:0;height:100svh;overflow:hidden;
+    background:radial-gradient(95% 72% at 50% 36%,var(--w-glow) 0%,var(--w-bg) 64%);
+  }
+  .carousel{position:relative;height:100%}
+  .car-stage{
+    position:relative;height:100%;overflow:hidden;
+    touch-action:pan-y;outline-offset:-3px;cursor:grab;
+  }
+  .car-stage:active{cursor:grabbing}
+  .car-word{
+    position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;
+  }
+  .car-word span{
+    position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+    font-family:"Anton",sans-serif;text-transform:uppercase;white-space:nowrap;line-height:.9;
+    font-size:var(--word-size,17vw);color:transparent;
+    -webkit-text-stroke:1.5px color-mix(in srgb,var(--w-ink) 42%,transparent);
+    opacity:0;will-change:transform,opacity;
+  }
+  .car-scrim{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(90deg,color-mix(in srgb,var(--w-bg) 82%,transparent) 0%,transparent 42%),
+      linear-gradient(270deg,color-mix(in srgb,var(--w-bg) 72%,transparent) 0%,transparent 34%),
+      linear-gradient(0deg,color-mix(in srgb,var(--w-bg) 66%,transparent) 0%,transparent 30%);
+  }
+  .car-slide{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .car-media{
+    position:absolute;left:50%;top:47%;margin:0;z-index:2;
+    height:min(680px,84svh);aspect-ratio:338/976;
+    transform:translate(-50%,-50%);opacity:0;
+    will-change:transform,opacity;
+  }
+  .car-media img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 36px 36px rgb(0 0 0/.45))}
+  .car-copy{
+    position:absolute;z-index:5;left:var(--pad);top:50%;width:min(410px,33vw);
+    transform:translateY(-50%);opacity:0;visibility:hidden;
+    will-change:transform,opacity;
+  }
+  .car-medal{
+    display:flex;align-items:center;gap:12px;margin:0 0 16px;
+    font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--w-accent);
+  }
+  .car-medal::before{content:"";width:36px;height:1px;background:var(--w-accent)}
+  .car-copy h3{
+    margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(46px,4.8vw,72px);line-height:.96;
+  }
+  .car-copy h3 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--w-accent)}
+  .car-copy p{margin:18px 0 0;font-size:16.5px;line-height:1.65;color:var(--w-muted);max-width:38ch}
+  .car-facts{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0;padding:0}
+  .car-facts li{
+    font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    padding:8px 13px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--w-ink) 38%,transparent);color:var(--w-ink);
+  }
+  .car-facts li.medal{background:var(--w-accent);border-color:var(--w-accent);color:var(--w-bg)}
+  .car-selector{
+    position:absolute;z-index:6;right:var(--pad);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .car-selector button{
+    display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;
+    padding:6px 2px;background:none;border:0;cursor:pointer;color:var(--w-ink);
+    font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    opacity:.48;transition:opacity .35s var(--ease),transform .35s var(--ease);
+  }
+  .car-selector button small{font-size:10px;letter-spacing:.14em;opacity:.75}
+  .car-selector button i{width:8px;height:8px;border-radius:50%;background:var(--dot,#fff);flex:none;box-shadow:0 0 0 1px rgb(0 0 0/.18)}
+  .car-selector button:hover{opacity:.85}
+  .car-selector button[aria-current="true"]{opacity:1;transform:translateX(-8px)}
+  .car-controls{
+    position:absolute;z-index:7;left:50%;
+    bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;padding:7px 10px;border-radius:999px;
+    background:color-mix(in srgb,var(--w-bg) 52%,transparent);
+    border:1px solid color-mix(in srgb,var(--w-ink) 26%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .car-btn{
+    width:48px;height:48px;flex:none;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;color:var(--w-ink);
+    background:color-mix(in srgb,var(--w-ink) 10%,transparent);
+    border:1px solid color-mix(in srgb,var(--w-ink) 24%,transparent);
+    transition:background .3s,transform .3s var(--ease),opacity .3s;
+  }
+  .car-btn:hover{background:color-mix(in srgb,var(--w-ink) 20%,transparent);transform:translateY(-1px)}
+  .car-btn:disabled{opacity:.32;cursor:default;transform:none}
+  .car-btn svg{width:19px;height:19px}
+  .car-counter{font-family:"Anton",sans-serif;font-size:17px;letter-spacing:.14em;white-space:nowrap;color:var(--w-ink)}
+  .car-counter b{color:var(--w-accent);font-weight:400}
+  .car-progress{width:110px;height:3px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--w-ink) 22%,transparent)}
+  .car-progress i{display:block;height:100%;width:0;background:var(--w-accent);border-radius:99px}
+  .car-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .car-hint{
+    position:absolute;z-index:6;left:var(--pad);
+    bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    margin:0;display:flex;align-items:center;gap:12px;
+    font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--w-muted);
+    transition:opacity .5s var(--ease);
+  }
+  .car-hint i{width:38px;height:1px;background:var(--w-accent);display:block}
+  .estilos-cta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:20px;
+    padding:clamp(40px,5vw,58px) 0 clamp(64px,8vw,96px);
+    border-top:1px solid color-mix(in srgb,var(--w-ink) 20%,transparent);
+  }
+  .estilos-cta p{margin:0;color:var(--w-muted);font-size:14.5px}
+  #estilos .btn-primary{box-shadow:0 14px 34px rgb(0 0 0/.38),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px color-mix(in srgb,var(--w-ink) 28%,transparent)}
+
+  @media (max-width:1100px){
+    .car-copy{width:min(360px,38vw)}
+    .car-selector{
+      right:auto;left:50%;top:auto;bottom:92px;transform:translateX(-50%);
+      flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:min(440px,92vw);gap:0;
+    }
+    .car-selector button{width:44px;min-height:44px;justify-content:center;padding:0}
+    .car-selector button span,.car-selector button small{display:none}
+    .car-selector button i{width:12px;height:12px}
+    .car-selector button[aria-current="true"]{transform:scale(1.25)}
+    .car-hint{display:none}
+  }
+  @media (max-width:900px){
+    .estilos-track{height:500vh}
+    .car-word span{top:104px;font-size:calc(var(--word-size,17vw) * 1.14)}
+    .car-scrim{background:
+      linear-gradient(0deg,color-mix(in srgb,var(--w-bg) 88%,transparent) 0%,transparent 46%),
+      linear-gradient(180deg,color-mix(in srgb,var(--w-bg) 42%,transparent) 0%,transparent 24%)}
+    .car-media{top:28.5svh;height:min(392px,40svh)}
+    .car-copy{left:20px;right:20px;top:auto;bottom:140px;width:auto;transform:none;text-align:left}
+    .car-copy h3{font-size:clamp(36px,10.5vw,48px)}
+    .car-copy p{font-size:15.5px;margin-top:12px;max-width:46ch}
+    .car-facts{margin-top:16px}
+    .car-selector{bottom:86px;width:min(290px,92vw);max-width:290px}
+    .car-controls{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:10px;padding:6px 8px}
+    .car-progress{width:64px}
+    .car-counter{font-size:15px}
+  }
+  @media (max-width:900px) and (max-height:720px){
+    .car-word span{top:88px}
+    .car-media{top:26svh;height:36svh}
+    .car-copy{bottom:132px}
+    .car-copy h3{font-size:34px}
+    .car-copy p{font-size:14.5px;line-height:1.5}
+    .car-medal{margin-bottom:10px}
+    .car-facts li{padding:6px 10px}
+  }
+
+  /* reduced motion: grade estática com os seis estilos */
+  @media (prefers-reduced-motion:reduce){
+    #estilos{--w-bg:#1e1006;--w-glow:#1e1006;--w-ink:#f7ead2;--w-muted:#d9c39c;--w-accent:#f2b544}
+    .estilos-track{height:auto;margin-top:34px}
+    .estilos-pin{position:static;height:auto;overflow:visible;background:none}
+    .car-stage{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 var(--pad);cursor:auto}
+    .car-word,.car-scrim,.car-selector,.car-controls,.car-hint{display:none}
+    .car-slide{position:relative;inset:auto;pointer-events:auto;border-radius:24px;padding:30px 24px 32px;overflow:hidden}
+    .car-slide[data-slug="brown-ale"]{background:radial-gradient(95% 72% at 50% 30%,#c9973f,#7a5216 70%);color:#fff3d9;--w-ink:#fff3d9;--w-muted:#f0d7a8;--w-accent:#ffd98a;--w-bg:#7a5216}
+    .car-slide[data-slug="quadrupel"]{background:radial-gradient(95% 72% at 50% 30%,#1d3a63,#0a1a33 70%);color:#eef3fb;--w-ink:#eef3fb;--w-muted:#b9c8de;--w-accent:#d9a441;--w-bg:#0a1a33}
+    .car-slide[data-slug="red-ale"]{background:radial-gradient(95% 72% at 50% 30%,#7e1c30,#4a0f1c 70%);color:#ffe9e4;--w-ink:#ffe9e4;--w-muted:#eab3ae;--w-accent:#e8b34b;--w-bg:#4a0f1c}
+    .car-slide[data-slug="pale-ale"]{background:radial-gradient(95% 72% at 50% 30%,#1f6fb2,#123f6e 70%);color:#eaf5ff;--w-ink:#eaf5ff;--w-muted:#bcd9f2;--w-accent:#ffb03a;--w-bg:#123f6e}
+    .car-slide[data-slug="red-ipa"]{background:radial-gradient(95% 72% at 50% 30%,#6e1420,#380a10 70%);color:#ffe9d6;--w-ink:#ffe9d6;--w-muted:#e3aa9c;--w-accent:#ff8a3c;--w-bg:#380a10}
+    .car-slide[data-slug="pilsen"]{background:radial-gradient(95% 72% at 50% 30%,#f6df9a,#e9c766 70%);color:#3a2a08;--w-ink:#3a2a08;--w-muted:#6b5518;--w-accent:#8a5a12;--w-bg:#e9c766}
+    .car-media{position:relative;left:auto;top:auto;height:330px;margin:0 auto;transform:none;opacity:1;filter:none}
+    .car-copy{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin-top:24px;opacity:1;visibility:visible;transform:none}
+    .car-copy h3{font-size:34px}
+    .car-copy p{font-size:15px}
+    @media (max-width:1100px){.car-stage{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){
+      .car-stage{grid-template-columns:1fr;padding:0 20px}
+      .car-media{height:300px}
+    }
+  }
+
+  /* números */
+  #premios{background:linear-gradient(180deg,var(--bg) 0%,#1c0e04 55%,var(--bg) 100%)}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-block:1px solid var(--line)}
+  .num-cell{padding:44px 28px;border-left:1px solid var(--line)}
+  .num-cell:first-child{border-left:0;padding-left:0}
+  .num-cell .big{
+    font-family:"Anton",sans-serif;font-size:clamp(52px,6vw,88px);line-height:1;color:var(--gold);
+    display:flex;align-items:baseline;gap:2px;
+  }
+  .num-cell .big small{font-size:.42em;color:var(--amber)}
+  .num-cell p{margin:14px 0 0;color:var(--ink-2);font-size:15px;line-height:1.55;max-width:26ch}
+  .medal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+  .medal-card{
+    border:1px solid var(--line);border-radius:20px;padding:30px 28px;
+    background:linear-gradient(165deg,rgba(232,155,42,.09),rgba(36,20,7,.35) 55%);
+  }
+  .medal-card .place{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--gold);margin:0}
+  .medal-card h3{margin:8px 0 6px;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;letter-spacing:.02em}
+  .medal-card p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* delivery / eventos */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:center}
+  .split.rev .media{order:2}
+  .media{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:680px;width:100%;
+    box-shadow:0 34px 80px rgb(var(--shadow)/.6)}
+  .media img{width:100%;height:112%;object-fit:cover;display:block;will-change:transform}
+  .media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,7,2,.35),transparent 45%)}
+  .media .cap{
+    position:absolute;z-index:2;left:22px;bottom:20px;font-size:11px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--ink);text-shadow:0 2px 12px rgba(10,4,0,.9);
+  }
+  .copy h2{margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,4.6vw,64px);line-height:1}
+  .copy h2 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+  .copy p{color:var(--ink-2);font-size:16.5px;margin:22px 0 0;max-width:52ch}
+  .copy ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
+  .copy li{
+    display:flex;gap:16px;align-items:baseline;padding:16px 2px;border-top:1px solid var(--line);
+    font-size:15.5px;color:var(--ink);
+  }
+  .copy li:last-child{border-bottom:1px solid var(--line)}
+  .copy li b{font-family:"Anton",sans-serif;font-weight:400;color:var(--gold);font-size:15px;letter-spacing:.08em;min-width:118px;text-transform:uppercase}
+  .copy li span{color:var(--ink-2)}
+  .copy .cta-row{margin-top:34px}
+  #eventos{background:radial-gradient(75% 65% at 8% 10%,#2a1607 0%,var(--bg) 62%)}
+  #eventos .ghost-word{bottom:8px;left:-1%}
+
+  /* fotos reais */
+  .photo-card{position:relative;border-radius:24px;overflow:hidden;margin:0;box-shadow:0 30px 70px rgb(var(--shadow)/.55)}
+  .photo-card img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+  .photo-card.tall img{aspect-ratio:auto;height:100%;min-height:100%}
+  .photo-card figcaption{
+    position:absolute;left:20px;bottom:16px;z-index:2;font-size:11px;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--ink);text-shadow:0 2px 12px rgba(10,4,0,.95);
+  }
+  .photo-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,7,2,.45),transparent 42%)}
+  .banner-photo{margin-top:54px}
+  .banner-photo img{aspect-ratio:21/8}
+
+  /* galeria editorial */
+  #galeria{background:radial-gradient(75% 60% at 92% 6%,#2a1607 0%,var(--bg) 62%)}
+  #galeria .ghost-word{top:22px;left:-1%}
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+  .gallery .photo-card img{aspect-ratio:auto;height:100%}
+  .g-neon{grid-column:span 7;aspect-ratio:16/10}
+  .g-casa{grid-column:span 5;aspect-ratio:16/12.4}
+  .g-parede{grid-column:span 4;aspect-ratio:3/3.9}
+  .g-copo{grid-column:span 4;aspect-ratio:3/3.9}
+  .g-sem{grid-column:span 4;aspect-ratio:3/3.9}
+  .g-thoruna{grid-column:span 5;aspect-ratio:16/11}
+  .g-note{
+    grid-column:span 7;display:flex;flex-direction:column;justify-content:center;gap:16px;
+    padding:clamp(26px,4vw,48px);border:1px solid var(--line);border-radius:24px;
+    background:linear-gradient(165deg,rgba(232,155,42,.10),rgba(36,20,7,.35) 60%);
+  }
+  .g-note h3{margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,42px);line-height:1.02}
+  .g-note h3 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+  .g-note p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:52ch}
+
+  /* visite */
+  #visite{background:linear-gradient(180deg,var(--bg),#1a0d04 70%)}
+  .visit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,5vw,80px)}
+  .visit-grid h2{margin:0;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,6vw,84px);line-height:.98}
+  .visit-grid h2 em{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+  .visit-grid .lead{color:var(--ink-2);font-size:17px;margin:24px 0 0;max-width:46ch}
+  .info-list{display:grid;gap:0}
+  .info-list .row{padding:22px 2px;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:18px}
+  .info-list .row:last-child{border-bottom:1px solid var(--line)}
+  .info-list dt{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+  .info-list dd{margin:0;font-size:16.5px;color:var(--ink);line-height:1.55}
+  .info-list dd small{display:block;color:var(--muted);font-size:14px}
+  .info-list a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(242,181,68,.4);padding:2px 0}
+  .info-list a:hover{border-bottom-color:var(--gold)}
+
+  footer{
+    position:relative;padding:70px var(--pad) calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    border-top:1px solid var(--line);overflow:hidden;background:#100701;
+  }
+  .foot-word{
+    font-family:"Anton",sans-serif;text-transform:uppercase;text-align:center;line-height:.9;
+    font-size:clamp(72px,15.5vw,240px);color:transparent;
+    -webkit-text-stroke:1px rgba(242,181,68,.28);user-select:none;pointer-events:none;
+    margin:0 0 44px;
+  }
+  .foot-grid{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+  .foot-grid img{height:54px;width:auto;flex:none;display:block}
+  .foot-grid p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .foot-grid .legal{text-align:right;max-width:44ch}
+  .foot-grid a{color:var(--ink-2);text-decoration:none;padding:8px 2px;display:inline-block}
+  .foot-grid a:hover{color:var(--gold)}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    #film{height:340vh}
+    .wordmark{display:none}
+    .stage .scrim{background:
+      linear-gradient(0deg,rgba(14,7,2,.88) 0%,rgba(14,7,2,.55) 30%,transparent 58%),
+      linear-gradient(180deg,rgba(14,7,2,.5) 0%,transparent 18%)}
+    .band{
+      left:20px;right:20px;top:auto;bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      transform:none;width:auto;
+    }
+    .band h1,.band h2{font-size:clamp(40px,11.5vw,56px)}
+    .kicker{font-size:10px;letter-spacing:.2em;gap:10px}
+    .kicker::before{width:26px}
+    .band p.lead{font-size:15.5px;margin-top:14px}
+    .cta-row{margin-top:22px}
+    .btn-primary,.btn-ghost{min-height:50px;padding:13px 22px;font-size:13.5px}
+    .film-ui{display:none}
+    .scroll-hint{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .scroll-hint i{height:26px}
+    .sec-head{grid-template-columns:1fr;gap:18px}
+    .sec-head p{justify-self:start}
+    .nums{grid-template-columns:1fr 1fr}
+    .num-cell{padding:32px 20px;border-left:0;border-top:1px solid var(--line)}
+    .num-cell:nth-child(-n+2){border-top:0}
+    .num-cell:nth-child(even){border-left:1px solid var(--line)}
+    .num-cell:first-child{padding-left:20px}
+    .medal-strip{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .split.rev .media{order:0}
+    .media{aspect-ratio:4/4.4}
+    .copy li{flex-direction:column;gap:4px}
+    .copy li b{min-width:0}
+    .visit-grid{grid-template-columns:1fr}
+    .info-list .row{grid-template-columns:1fr;gap:6px}
+    .foot-grid{flex-direction:column;align-items:flex-start}
+    .foot-grid .legal{text-align:left}
+    .brand img{height:32px}
+    .brand .bt{display:none}
+    .btn-wa{padding:10px 16px}
+      .photo-card img{aspect-ratio:16/11}
+    .photo-card.tall img{aspect-ratio:4/4.6}
+    .banner-photo{margin-top:36px}
+    .banner-photo img{aspect-ratio:16/10}
+    .gallery{grid-template-columns:1fr;gap:16px}
+    .gallery .photo-card{grid-column:span 1}
+    .g-neon,.g-casa{aspect-ratio:16/11}
+    .g-parede,.g-sem{aspect-ratio:4/4.8}
+    .g-copo{aspect-ratio:4/3.6}
+    .g-thoruna{aspect-ratio:4/4.4}
+    .g-note{grid-column:span 1}
+  }
+  @media (max-width:380px){
+    .btn-wa span{display:none}
+    .btn-wa{padding:10px 14px}
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #film{height:100svh}
+    .band{opacity:0 !important;transform:none}
+    @media (min-width:901px){.band{transform:translateY(-50%)}}
+    .band.final{opacity:1 !important;pointer-events:auto}
+    .marquee .rail{animation:none}
+    .scroll-hint{display:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    #bubbles{display:none}
+    .btn-primary,.btn-wa{transition:none}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="splash" role="status" aria-label="Carregando a experiência Walnut">
+  <img src="assets/logo-walnut.png" alt="Walnut — Cervejaria Artesanal" width="920" height="374" />
+  <div class="bar"><i id="splash-bar"></i></div>
+  <p>Servindo o chopp · <b id="splash-pct">0%</b></p>
+</div>
+
+<header>
+  <a class="brand" href="#film" aria-label="Cervejaria Walnut — início">
+    <img src="assets/logo-walnut.png" alt="" width="920" height="374" />
+    <span class="bt"><span>Cervejaria</span><span>Artesanal</span></span>
+  </a>
+  <nav class="main" aria-label="Seções">
+    <a href="#estilos">Estilos</a>
+    <a href="#premios">Premiações</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#visite">Visite</a>
+  </nav>
+  <a class="btn-wa" href="https://wa.me/5531998297414?text=Ol%C3%A1%2C%20Walnut!%20Quero%20pedir%20um%20chopp." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp (31) 99829-7414">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4"/></svg>
+    <span>Pedir chopp</span>
+  </a>
+</header>
+
+<main>
+  <!-- ===== FILME ===== -->
+  <section id="film" aria-label="Filme Walnut: das bolhas ao copo">
+    <div class="stage">
+      <img class="poster" src="assets/poster-copo.webp" alt="Copo de cerveja artesanal Walnut suando, com espuma, sobre fundo escuro" />
+      <canvas id="cv-bg" aria-hidden="true"></canvas>
+      <div class="wordmark" id="wordmark" aria-hidden="true">WALNUT</div>
+      <canvas id="cv-fg" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="band" data-band="0">
+        <p class="kicker">Cervejaria artesanal · Conselheiro Lafaiete</p>
+        <h1>O frescor chega <em>antes</em> do primeiro gole.</h1>
+        <p class="lead">Bolha, espuma e copo suando. Role e veja a Walnut nascer do macro — do jeito que ela chega na sua mão.</p>
+      </div>
+
+      <div class="band" data-band="1">
+        <p class="kicker">Da seleção dos grãos</p>
+        <h2>Do grão <em>ao copo.</em></h2>
+        <p class="lead">Um processo meticuloso em cada cerveja: da arte de produzir à arte de servir, direto das torneiras da Walnut.</p>
+      </div>
+
+      <div class="band final" data-band="2">
+        <p class="kicker">Pilsen ouro · Brasil Beer Cup 2025</p>
+        <h2>Isso é <em>Walnut.</em></h2>
+        <p class="lead">Mais de 34 premiações, delivery de chopp de alto padrão e um palco que já virou ponto de encontro em Lafaiete.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://wa.me/5531998297414?text=Ol%C3%A1%2C%20Walnut!%20Quero%20pedir%20um%20chopp." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.4"/></svg>
+            Pedir pelo WhatsApp
+          </a>
+          <a class="btn-ghost" href="#estilos">Ver os estilos</a>
+        </div>
+      </div>
+
+      <div class="film-ui" aria-hidden="true">
+        <span class="num" id="film-num">01</span>
+        <span class="track"><i id="film-fill"></i></span>
+        <span>03</span>
+      </div>
+      <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><span>Role</span><i></i></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="rail" id="marquee-rail">
+      <span>Pilsen <b>ouro</b> no Brasil Beer Cup 2025</span>
+      <span>Mais de <b>34 premiações</b></span>
+      <span>Delivery de chopp <b>alto padrão</b></span>
+      <span>Do grão ao copo, <b>isso é Walnut</b></span>
+      <span>Conselheiro Lafaiete · <b>MG</b></span>
+    </div>
+  </div>
+
+  <!-- ===== ESTILOS ===== -->
+  <section class="block" id="estilos" data-current="brown-ale">
+    <div class="wrap estilos-wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Linha Thoruna · garrafas 600 ml</p>
+          <h2>Seis estilos, <em>seis cores</em></h2>
+        </div>
+        <p>As garrafas Thoruna de 600 ml, cada uma com a cor do seu rótulo. Continue rolando para baixo: as garrafas deslizam de lado e o mundo troca de cor com cada estilo.</p>
+      </div>
+
+    </div>
+
+    <div class="estilos-track" id="estilos-track">
+      <div class="estilos-pin">
+      <div class="carousel" id="estilos-carousel" role="region" aria-label="Estilos Thoruna, um mundo de cor para cada garrafa, conduzidos pela rolagem">
+        <div class="car-stage" id="car-stage" tabindex="0" aria-label="Estilos Thoruna. Role para baixo para deslizar lateralmente entre os estilos, arraste para o lado ou use as setas do teclado.">
+          <div class="car-word" aria-hidden="true">
+            <span id="car-word-a" class="on" style="--word-size:14vw">Brown Ale</span>
+            <span id="car-word-b"></span>
+          </div>
+          <div class="car-scrim" aria-hidden="true"></div>
+
+          <article class="car-slide is-active" data-slug="brown-ale" data-word="Brown Ale" data-word-size="14vw" aria-label="1 de 6: Thoruna American Brown Ale">
+            <figure class="car-media"><img src="assets/garrafa-brown-ale.webp" alt="Garrafa Thoruna American Brown Ale de 600 ml, rótulo dourado com o cachorro" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · American Brown Ale</p>
+              <h3>Brown <em>Ale</em></h3>
+              <p>Sabor forte e cor escura característica, com presença acentuada de lúpulo e aroma de café e caramelo. Seis tipos de malte para um sabor complexo e balanceado.</p>
+              <ul class="car-facts"><li class="medal">6,0% vol</li><li>29 IBU</li><li>Copo tulipa</li><li>Harmoniza: carnes vermelhas e aves</li></ul>
+            </div>
+          </article>
+
+          <article class="car-slide is-next" data-slug="quadrupel" data-word="Quadrupel" data-word-size="14vw" aria-label="2 de 6: Thoruna Quadrupel" aria-hidden="true">
+            <figure class="car-media"><img src="assets/garrafa-quadrupel.webp" alt="Garrafa Thoruna Quadrupel de 600 ml, rótulo azul-marinho com o cachorro em cinza" loading="lazy" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · Estilo belga</p>
+              <h3>Quadrupel</h3>
+              <p>Clássica representante do estilo belga: complexidade de maltes, notas de caramelo e o casamento das leveduras belgas com ameixa e frutas secas.</p>
+              <ul class="car-facts"><li class="medal">9,5% vol</li><li>24 IBU</li><li>Copo cálice</li><li>Harmoniza: carnes de caça e queijos leves</li></ul>
+            </div>
+          </article>
+
+          <article class="car-slide" data-slug="red-ale" data-word="Red Ale" data-word-size="16vw" aria-label="3 de 6: Thoruna Irish Red Ale" aria-hidden="true">
+            <figure class="car-media"><img src="assets/garrafa-red-ale.webp" alt="Garrafa Thoruna Irish Red Ale de 600 ml, rótulo vinho com o cachorro" loading="lazy" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · Irish Red Ale</p>
+              <h3>Red <em>Ale</em></h3>
+              <p>Inspirada nas antigas receitas irlandesas: presença dominante de malte, amargor suave e tênue sabor de caramelo, em coloração âmbar avermelhada.</p>
+              <ul class="car-facts"><li class="medal">5,4% vol</li><li>26 IBU</li><li>Copo pint</li><li>Harmoniza: carnes de porco e aves</li></ul>
+            </div>
+          </article>
+
+          <article class="car-slide" data-slug="pale-ale" data-word="Pale Ale" data-word-size="15vw" aria-label="4 de 6: Thoruna American Pale Ale" aria-hidden="true">
+            <figure class="car-media"><img src="assets/garrafa-pale-ale.webp" alt="Garrafa Thoruna American Pale Ale de 600 ml, rótulo azul com o cachorro colorido" loading="lazy" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · American Pale Ale</p>
+              <h3>Pale <em>Ale</em></h3>
+              <p>Presença marcante de lúpulo, com aroma cítrico e notas frutadas. Coloração dourada, amargor considerável e boa drinkability.</p>
+              <ul class="car-facts"><li class="medal">6,0% vol</li><li>35 IBU</li><li>Copo pint</li><li>Harmoniza: carnes vermelhas e massas</li></ul>
+            </div>
+          </article>
+
+          <article class="car-slide" data-slug="red-ipa" data-word="Red IPA" data-word-size="16vw" aria-label="5 de 6: Thoruna Red IPA" aria-hidden="true">
+            <figure class="car-media"><img src="assets/garrafa-red-ipa.webp" alt="Garrafa Thoruna Red IPA de 600 ml, rótulo bordô com o cachorro" loading="lazy" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · Red IPA</p>
+              <h3>Red <em>IPA</em></h3>
+              <p>Base maltada, amarga e moderadamente forte. Coloração marrom acobreado, aroma marcante de lúpulo com notas cítricas e espuma densa.</p>
+              <ul class="car-facts"><li class="medal">6,3% vol</li><li>54 IBU</li><li>Copo pint</li><li>Harmoniza: carnes vermelhas e gorgonzola</li></ul>
+            </div>
+          </article>
+
+          <article class="car-slide is-prev" data-slug="pilsen" data-word="Pilsen" data-word-size="18vw" aria-label="6 de 6: Thoruna Pilsen American Lager" aria-hidden="true">
+            <figure class="car-media"><img src="assets/garrafa-pilsen.webp" alt="Garrafa Thoruna Pilsen American Lager de 600 ml, rótulo dourado claro com o cachorro" loading="lazy" width="338" height="976" /></figure>
+            <div class="car-copy">
+              <p class="car-medal">Thoruna · American Lager</p>
+              <h3>Pilsen</h3>
+              <p>Um dos estilos mais apreciados do mundo, seguindo a lei de pureza alemã: cerveja clara, de corpo médio, baixo amargor e um lindo tom de dourado.</p>
+              <ul class="car-facts"><li class="medal">4,8% vol</li><li>9 IBU</li><li>Copo tulipa</li><li>Harmoniza: carnes vermelhas e condimentados</li></ul>
+            </div>
+          </article>
+
+          <nav class="car-selector" id="car-selector" aria-label="Escolher estilo"></nav>
+
+          <p class="car-hint" id="car-hint" aria-hidden="true"><i></i>Role para deslizar</p>
+          <div class="car-controls">
+            <button class="car-btn" id="car-prev" type="button" aria-label="Estilo anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="car-counter" aria-hidden="true"><b id="car-num">01</b> / 06</span>
+            <span class="car-progress" aria-hidden="true"><i id="car-progress-fill"></i></span>
+            <button class="car-btn" id="car-next" type="button" aria-label="Próximo estilo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+          <p class="car-status" id="car-status" role="status">Estilo 1 de 6: Thoruna Brown Ale</p>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="wrap estilos-wrap">
+      <div class="estilos-cta reveal">
+        <a class="btn-primary" href="https://wa.me/5531998297414?text=Ol%C3%A1%2C%20Walnut!%20Quais%20estilos%20est%C3%A3o%20nas%20torneiras%20hoje%3F" target="_blank" rel="noopener">Perguntar o que está na torneira</a>
+        <p>Disponibilidade e formatos confirmados na conversa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PREMIAÇÕES ===== -->
+  <section class="block" id="premios">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Premiações e estrada</p>
+          <h2>Os números <em>confirmam</em></h2>
+        </div>
+        <p>Medalha em concurso nacional e continental, frota própria na rua e chopp gelado chegando cada vez mais longe.</p>
+      </div>
+
+      <div class="nums reveal">
+        <div class="num-cell">
+          <div class="big"><small>+</small><span data-count="34">0</span></div>
+          <p>premiações conquistadas pela cervejaria</p>
+        </div>
+        <div class="num-cell">
+          <div class="big"><span data-count="150">0</span><small>km</small></div>
+          <p>de raio de atendimento do delivery de chopp</p>
+        </div>
+        <div class="num-cell">
+          <div class="big"><small>+</small><span data-count="4000" data-format="mil">0</span></div>
+          <p>entregas realizadas pela frota Walnut</p>
+        </div>
+        <div class="num-cell">
+          <div class="big"><span data-count="24">0</span><small>h</small></div>
+          <p>de assistência na entrega e instalação da chopeira</p>
+        </div>
+      </div>
+
+      <div class="medal-strip">
+        <article class="medal-card reveal">
+          <p class="place">Ouro</p>
+          <h3>Pilsen</h3>
+          <p>Brasil Beer Cup 2025, em Florianópolis — o “Oscar das Bebidas”.</p>
+        </article>
+        <article class="medal-card reveal">
+          <p class="place">Ouro</p>
+          <h3>Thoruna Brown Ale</h3>
+          <p>Copa Sul-Americana de Cerveja 2024.</p>
+        </article>
+        <article class="medal-card reveal">
+          <p class="place">Bronze em dose dupla</p>
+          <h3>Belgian Blond &amp; Quadrupel</h3>
+          <p>As duas belgas da casa no pódio do Brasil Beer Cup 2025.</p>
+        </article>
+      </div>
+
+      <figure class="photo-card banner-photo reveal">
+        <img src="assets/redemoinho-logo.webp" alt="Logo Walnut branca com coroa dourada em meio a um redemoinho de luz âmbar" loading="lazy" width="1600" height="900" />
+        <figcaption>Cervejaria Artesanal Walnut</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== DELIVERY ===== -->
+  <section class="block" id="delivery">
+    <div class="wrap split">
+      <div class="media reveal">
+        <img src="assets/beer-truck.webp" alt="Equipe Walnut em frente ao beer truck da cervejaria, com as torneiras de chopp ao fundo" loading="lazy" data-parallax width="1080" height="1350" />
+        <span class="cap">A Walnut vai até você</span>
+      </div>
+      <div class="copy reveal">
+        <p class="kicker">Delivery de chopp</p>
+        <h2>A chopeira chega, <em>o frescor fica</em></h2>
+        <p>A Walnut se apresenta como delivery de chopp de alto padrão: entrega, instalação segura e assistência 24 horas para a sua festa não parar — num raio de até 150 km de Conselheiro Lafaiete.</p>
+        <ul>
+          <li><b>Entrega</b><span>Frota própria, com mais de 4.000 entregas realizadas</span></li>
+          <li><b>Instalação</b><span>Chopeira instalada e pronta para servir no seu evento</span></li>
+          <li><b>Assistência</b><span>Suporte 24 horas durante a sua festa</span></li>
+          <li><b>Estilos</b><span>Pilsen campeã, IPAs, chopp de vinho e a linha completa</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://wa.me/5531998297414?text=Ol%C3%A1%2C%20Walnut!%20Quero%20um%20or%C3%A7amento%20de%20delivery%20de%20chopp%20para%20meu%20evento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTOS ===== -->
+  <section class="block" id="eventos">
+    <div class="ghost-word" aria-hidden="true">Ao vivo</div>
+    <div class="wrap split rev">
+      <div class="media reveal">
+        <img src="assets/rock-das-campeas.webp" alt="Banda e público reunidos no palco da Walnut durante o Rock das Campeãs, sob luzes de festa" loading="lazy" data-parallax width="1080" height="720" />
+        <span class="cap">Rock das Campeãs na Walnut</span>
+      </div>
+      <div class="copy reveal">
+        <p class="kicker">A casa e o palco</p>
+        <h2>Show ao vivo, <em>chopp na mão</em></h2>
+        <p>Na Rua Lopes Franco, a fábrica vira palco: a Walnut recebe shows e festas que já entraram para o calendário de Lafaiete — do Conexão Rio ao Rock das Campeãs, sempre com os melhores chopps direto das torneiras.</p>
+        <ul>
+          <li><b>Palco</b><span>Shows e festas na própria cervejaria</span></li>
+          <li><b>Torneiras</b><span>A linha Walnut servida na fonte, gelada e com espuma</span></li>
+          <li><b>Agenda</b><span>Programação e ingressos anunciados no Instagram</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-ghost" href="https://www.instagram.com/cervejariawalnut" target="_blank" rel="noopener">Ver a agenda no Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section class="block" id="galeria">
+    <div class="ghost-word" aria-hidden="true">Galeria</div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Direto do Instagram da casa</p>
+          <h2>A Walnut <em>como ela é</em></h2>
+        </div>
+        <p>Letreiro neon, salão cheio, parede assinada e copo na mão: os registros reais de quem vive a cervejaria em Conselheiro Lafaiete.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="photo-card g-neon reveal">
+          <img src="assets/galeria-neon.webp" alt="Mão segurando copo de chopp Walnut em frente ao letreiro neon azul da cervejaria" loading="lazy" width="1600" height="900" />
+          <figcaption>O letreiro da casa</figcaption>
+        </figure>
+        <figure class="photo-card g-casa reveal">
+          <img src="assets/galeria-salao.webp" alt="Salão da Walnut cheio na inauguração do espaço, com grafites nas paredes e luzes penduradas" loading="lazy" width="1080" height="810" />
+          <figcaption>O salão em noite de casa cheia</figcaption>
+        </figure>
+        <figure class="photo-card g-parede reveal">
+          <img src="assets/galeria-parede.webp" alt="Convidados conversando em frente à parede com a logo Walnut azul em relevo" loading="lazy" width="1080" height="1440" />
+          <figcaption>A parede assinada</figcaption>
+        </figure>
+        <figure class="photo-card g-copo reveal">
+          <img src="assets/galeria-copo.webp" alt="Copo Walnut sendo servido, com lata e growler desfocados ao fundo" loading="lazy" width="951" height="810" />
+          <figcaption>Do grão ao copo</figcaption>
+        </figure>
+        <figure class="photo-card g-sem reveal">
+          <img src="assets/galeria-sem-alcool.webp" alt="Mão erguendo lata Walnut Sem Álcool no palco, com músico desfocado ao fundo" loading="lazy" width="1080" height="1439" />
+          <figcaption>Sem álcool, no palco</figcaption>
+        </figure>
+        <figure class="photo-card g-thoruna reveal">
+          <img src="assets/galeria-thoruna.webp" alt="Detalhe da lata Thoruna American Pale Ale gelada, com gotas de condensação" loading="lazy" width="540" height="707" />
+          <figcaption>Thoruna gelada</figcaption>
+        </figure>
+        <div class="g-note reveal">
+          <h3>Todo dia tem <em>novidade</em> nas torneiras</h3>
+          <p>Agenda de shows, estilos que entram e saem das torneiras e os bastidores da fábrica: acompanhe a Walnut onde ela posta primeiro.</p>
+          <div class="cta-row" style="margin-top:0">
+            <a class="btn-ghost" href="https://www.instagram.com/cervejariawalnut" target="_blank" rel="noopener">Seguir @cervejariawalnut</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISITE ===== -->
+  <section class="block" id="visite">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <p class="kicker">Visite a Walnut</p>
+        <h2>Vem brindar <em>com a gente</em></h2>
+        <p class="lead">Fábrica, torneiras e palco no bairro Carijós, em Conselheiro Lafaiete. Chama no WhatsApp para pedir seu chopp ou montar o delivery do seu evento.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://wa.me/5531998297414?text=Ol%C3%A1%2C%20Walnut!%20Quero%20pedir%20um%20chopp." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn-ghost" href="https://www.instagram.com/cervejariawalnut" target="_blank" rel="noopener">@cervejariawalnut</a>
+        </div>
+      </div>
+      <dl class="info-list reveal">
+        <div class="row">
+          <dt>Endereço</dt>
+          <dd>Rua Lopes Franco, 810 — Carijós<small>Conselheiro Lafaiete · MG</small></dd>
+        </div>
+        <div class="row">
+          <dt>Atendimento</dt>
+          <dd>Segunda a sexta, 8h às 18h<small>Sábado, 8h às 12h</small></dd>
+        </div>
+        <div class="row">
+          <dt>WhatsApp</dt>
+          <dd><a href="https://wa.me/5531998297414" target="_blank" rel="noopener">(31) 99829-7414</a><small>Pedidos e delivery de chopp</small></dd>
+        </div>
+        <div class="row">
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/cervejariawalnut" target="_blank" rel="noopener">@cervejariawalnut</a><small>Agenda de shows e novidades das torneiras</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-word" aria-hidden="true">Walnut</p>
+  <div class="foot-grid">
+    <img src="assets/logo-walnut.png" alt="Walnut — Cervejaria Artesanal" width="920" height="374" />
+    <p>Cervejaria Artesanal Walnut<br />Rua Lopes Franco, 810 — Carijós · Conselheiro Lafaiete/MG<br />
+      <a href="https://www.instagram.com/cervejariawalnut" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://wa.me/5531998297414" target="_blank" rel="noopener">WhatsApp (31) 99829-7414</a>
+    </p>
+    <p class="legal">Beba com moderação. Proibida a venda de bebida alcoólica para menores de 18 anos.</p>
+  </div>
+</footer>
+
+<canvas id="bubbles" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TOTAL = 120;
+  var src = function(i){ return "assets/frames/quadro-" + String(i+1).padStart(3,"0") + ".webp"; };
+
+  var film = document.getElementById("film");
+  var cvBg = document.getElementById("cv-bg");
+  var cvFg = document.getElementById("cv-fg");
+  var ctxBg = cvBg.getContext("2d");
+  var ctxFg = cvFg.getContext("2d");
+  var wordmark = document.getElementById("wordmark");
+  var bands = Array.prototype.slice.call(document.querySelectorAll(".band"));
+  var filmNum = document.getElementById("film-num");
+  var filmFill = document.getElementById("film-fill");
+  var hint = document.getElementById("scroll-hint");
+  var splash = document.getElementById("splash");
+  var splashBar = document.getElementById("splash-bar");
+  var splashPct = document.getElementById("splash-pct");
+
+  var frames = [], loaded = 0, target = 0, current = 0, raf = null, progress = 0, released = false;
+
+  function releaseSplash(){
+    if (released) return;
+    released = true;
+    splash.classList.add("done");
+    document.body.classList.remove("locked");
+    resize();
+    if (reduced){ target = TOTAL - 1; current = target; draw(true); }
+    else onScroll();
+  }
+
+  function preload(){
+    var jobs = [];
+    for (var i = 0; i < TOTAL; i++){
+      (function(i){
+        jobs.push(new Promise(function(res){
+          var img = new Image();
+          img.onload = img.onerror = function(){
+            loaded++;
+            var pct = Math.round(loaded / TOTAL * 100);
+            splashBar.style.width = pct + "%";
+            splashPct.textContent = pct + "%";
+            res(img);
+          };
+          img.src = src(i);
+          frames[i] = img;
+        }));
+      })(i);
+    }
+    Promise.all(jobs).then(releaseSplash);
+    setTimeout(releaseSplash, 7000); /* nunca trava o visitante */
+  }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    [cvBg, cvFg].forEach(function(cv){
+      cv.width = Math.round(cv.clientWidth * dpr);
+      cv.height = Math.round(cv.clientHeight * dpr);
+    });
+    draw(true);
+  }
+
+  function coverRect(img, W, H, fx, fy){
+    var s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    var w = img.naturalWidth * s, h = img.naturalHeight * s;
+    return [(W - w) * fx, (H - h) * fy, w, h];
+  }
+  function containRect(img, W, H, cx){
+    var s = H / img.naturalHeight;
+    var w = img.naturalWidth * s;
+    return [W * cx - w / 2, 0, w, H];
+  }
+
+  function drawFrame(ctx, img, rect, alpha){
+    if (!img || !img.naturalWidth) return;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, rect[0], rect[1], rect[2], rect[3]);
+    ctx.globalAlpha = 1;
+  }
+
+  function draw(snap){
+    if (!frames.length || !frames[0] || !frames[0].naturalWidth) return;
+    if (snap) current = target;
+    else current += (target - current) * 0.12;
+    var i = Math.min(TOTAL - 1, Math.floor(current));
+    var f = current - i;
+    var W = cvFg.width, H = cvFg.height;
+    if (!W || !H) return;
+    var landscape = W >= H * 1.05;
+
+    ctxBg.clearRect(0, 0, W, H);
+    ctxFg.clearRect(0, 0, W, H);
+
+    if (landscape){
+      /* fundo: mesmo quadro ampliado e desfocado; frente: quadro inteiro, copo completo */
+      ctxBg.save();
+      try { ctxBg.filter = "blur(46px) brightness(.5) saturate(1.15)"; } catch(e){}
+      drawFrame(ctxBg, frames[i], coverRect(frames[i], W, H, .5, .45), 1);
+      if (frames[i+1] && f > 0) drawFrame(ctxBg, frames[i+1], coverRect(frames[i+1], W, H, .5, .45), f);
+      ctxBg.restore();
+      drawFrame(ctxFg, frames[i], containRect(frames[i], W, H, .63), 1);
+      if (frames[i+1] && f > 0) drawFrame(ctxFg, frames[i+1], containRect(frames[i+1], W, H, .63), f);
+    } else {
+      /* mobile: macro em tela cheia; no fim o copo inteiro sobe e o texto fica embaixo, sem sobreposição */
+      ctxBg.save();
+      try { ctxBg.filter = "blur(42px) brightness(.45) saturate(1.15)"; } catch(e){}
+      drawFrame(ctxBg, frames[i], coverRect(frames[i], W, H, .5, .45), 1);
+      if (frames[i+1] && f > 0) drawFrame(ctxBg, frames[i+1], coverRect(frames[i+1], W, H, .5, .45), f);
+      ctxBg.restore();
+      var pk = Math.min(1, Math.max(0, (target / (TOTAL - 1) - 0.52) / 0.42));
+      pk = pk * pk * (3 - 2 * pk);
+      var rectFor = function(img){
+        var a = coverRect(img, W, H, .5, .4);
+        var eh = H * 0.56, ew = eh * img.naturalWidth / img.naturalHeight;
+        var b = [(W - ew) / 2, H * 0.045, ew, eh];
+        return [a[0] + (b[0] - a[0]) * pk, a[1] + (b[1] - a[1]) * pk,
+                a[2] + (b[2] - a[2]) * pk, a[3] + (b[3] - a[3]) * pk];
+      };
+      drawFrame(ctxFg, frames[i], rectFor(frames[i]), 1);
+      if (frames[i+1] && f > 0) drawFrame(ctxFg, frames[i+1], rectFor(frames[i+1]), f);
+    }
+
+    if (Math.abs(target - current) > 0.001 && !reduced){
+      raf = requestAnimationFrame(function(){ draw(false); });
+    } else { raf = null; }
+  }
+
+  function bandOpacity(p, a, b, c, d){
+    if (p <= a || p >= d) return 0;
+    if (p < b) return (p - a) / (b - a);
+    if (p > c) return 1 - (p - c) / (d - c);
+    return 1;
+  }
+
+  function paintBands(p){
+    var wins = [
+      [-0.01, 0.001, 0.20, 0.30],
+      [0.34, 0.44, 0.58, 0.68],
+      [0.72, 0.82, 1.01, 1.02]
+    ];
+    var mobile = window.innerWidth <= 900;
+    bands.forEach(function(band, idx){
+      var w = wins[idx];
+      var o = bandOpacity(p, w[0], w[1], w[2], w[3]);
+      band.style.opacity = o.toFixed(3);
+      var drift = (1 - o) * 26;
+      band.style.transform = mobile
+        ? "translateY(" + drift + "px)"
+        : "translateY(calc(-50% + " + drift + "px))";
+      band.classList.toggle("live", o > 0.6);
+      band.setAttribute("aria-hidden", o > 0.05 ? "false" : "true");
+    });
+    var n = p < 0.32 ? "01" : (p < 0.7 ? "02" : "03");
+    if (filmNum.textContent !== n) filmNum.textContent = n;
+    filmFill.style.height = (p * 100).toFixed(1) + "%";
+    hint.style.opacity = p > 0.04 ? "0" : "1";
+    if (wordmark){
+      var s = 1 + p * 0.14;
+      wordmark.style.transform = "translate(-50%,-50%) scale(" + s.toFixed(3) + ")";
+      wordmark.style.opacity = (0.55 + p * 0.45).toFixed(3);
+    }
+  }
+
+  function onScroll(){
+    var r = film.getBoundingClientRect();
+    var span = r.height - window.innerHeight;
+    progress = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+    target = progress * (TOTAL - 1);
+    paintBands(progress);
+    if (raf === null && !reduced) raf = requestAnimationFrame(function(){ draw(false); });
+  }
+
+  /* marquee: duplica a trilha para loop contínuo */
+  var rail = document.getElementById("marquee-rail");
+  rail.innerHTML += rail.innerHTML;
+
+  /* reveals + contadores */
+  function countUp(el){
+    var end = parseInt(el.getAttribute("data-count"), 10);
+    var mil = el.getAttribute("data-format") === "mil";
+    if (reduced){ el.textContent = mil ? "4.000" : end; return; }
+    var t0 = null, dur = 1500;
+    function step(t){
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = mil ? v.toLocaleString("pt-BR") : v;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* parallax leve nos stills */
+  var parallaxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  function parallax(){
+    if (reduced) return;
+    parallaxImgs.forEach(function(img){
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      var k = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      img.style.transform = "translateY(" + (k * -26).toFixed(1) + "px)";
+    });
+  }
+
+  /* estilos: scroll lateral pinado — rolar para baixo desliza pelas 6 garrafas,
+     com cores, fundo e wordmark interpolando conforme o progresso */
+  (function(){
+    var section = document.getElementById("estilos");
+    var track = document.getElementById("estilos-track");
+    var stage = document.getElementById("car-stage");
+    if (!section || !track || !stage) return;
+    var slides = Array.prototype.slice.call(stage.querySelectorAll(".car-slide"));
+    var total = slides.length;
+    var names = ["Thoruna Brown Ale","Thoruna Quadrupel","Thoruna Irish Red Ale","Thoruna American Pale Ale","Thoruna Red IPA","Thoruna Pilsen American Lager"];
+    var dots = ["#c9973f","#2b4a73","#8e2438","#2f7fc4","#7e1c2a","#e9c766"];
+    /* paleta de cada mundo: fundo, brilho, tinta, texto suave, acento */
+    var palettes = [
+      ["#7a5216","#c9973f","#fff3d9","#f0d7a8","#ffd98a"],
+      ["#0a1a33","#1d3a63","#eef3fb","#b9c8de","#d9a441"],
+      ["#4a0f1c","#7e1c30","#ffe9e4","#eab3ae","#e8b34b"],
+      ["#123f6e","#1f6fb2","#eaf5ff","#bcd9f2","#ffb03a"],
+      ["#380a10","#6e1420","#ffe9d6","#e3aa9c","#ff8a3c"],
+      ["#e9c766","#f6df9a","#3a2a08","#6b5518","#8a5a12"]
+    ].map(function(p){
+      return p.map(function(hex){
+        return [parseInt(hex.slice(1,3),16), parseInt(hex.slice(3,5),16), parseInt(hex.slice(5,7),16)];
+      });
+    });
+    var varNames = ["--w-bg","--w-glow","--w-ink","--w-muted","--w-accent"];
+
+    if (reduced){
+      /* grade estática (CSS): todos os estilos visíveis e legíveis */
+      slides.forEach(function(slide){
+        slide.classList.remove("is-active","is-prev","is-next");
+        slide.removeAttribute("aria-hidden");
+        if ("inert" in slide) slide.inert = false;
+      });
+      return;
+    }
+
+    var selector = document.getElementById("car-selector");
+    var numEl = document.getElementById("car-num");
+    var statusEl = document.getElementById("car-status");
+    var fill = document.getElementById("car-progress-fill");
+    var prevBtn = document.getElementById("car-prev");
+    var nextBtn = document.getElementById("car-next");
+    var hint = document.getElementById("car-hint");
+
+    /* um wordmark por estilo, todos deslizando lateralmente com as garrafas */
+    var wordWrap = stage.querySelector(".car-word");
+    wordWrap.innerHTML = "";
+    var words = slides.map(function(slide){
+      var s = document.createElement("span");
+      s.textContent = slide.getAttribute("data-word");
+      s.style.setProperty("--word-size", slide.getAttribute("data-word-size"));
+      wordWrap.appendChild(s);
+      return s;
+    });
+    var medias = slides.map(function(s){ return s.querySelector(".car-media"); });
+    var copies = slides.map(function(s){ return s.querySelector(".car-copy"); });
+
+    var selBtns = slides.map(function(slide, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ir para o estilo " + (i + 1) + " de " + total + ": " + names[i]);
+      b.innerHTML = "<small>0" + (i + 1) + "</small><span>" + names[i].replace("Thoruna ","").replace("Irish ","").replace("American ","") + "</span><i style=\"--dot:" + dots[i] + "\"></i>";
+      b.addEventListener("click", function(){ goToIndex(i); });
+      selector.appendChild(b);
+      return b;
+    });
+
+    var spacing = 400, mobile = false;
+    var targetP = 0, currentP = 0, rafId = null, nearest = -1;
+
+    function measure(){
+      mobile = window.innerWidth <= 900;
+      spacing = stage.clientWidth * (mobile ? 0.60 : 0.315);
+    }
+    function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+    function mix(a, b, f){
+      return "rgb(" + Math.round(a[0] + (b[0] - a[0]) * f) + "," +
+                      Math.round(a[1] + (b[1] - a[1]) * f) + "," +
+                      Math.round(a[2] + (b[2] - a[2]) * f) + ")";
+    }
+
+    function render(p){
+      var i0 = clamp(Math.floor(p), 0, total - 2);
+      var f = clamp(p - i0, 0, 1);
+      for (var v = 0; v < varNames.length; v++){
+        section.style.setProperty(varNames[v], mix(palettes[i0][v], palettes[i0 + 1][v], f));
+      }
+      slides.forEach(function(slide, i){
+        var d = i - p, ad = Math.abs(d);
+        var media = medias[i], copy = copies[i], word = words[i];
+        var scale = 1 - Math.min(ad, 1.6) * 0.30;
+        var mOpacity = ad <= 1 ? 1 - ad * 0.5 : Math.max(0, 0.5 - (ad - 1) * 1.25);
+        media.style.transform = "translate(calc(-50% + " + (d * spacing).toFixed(1) + "px),-50%) scale(" +
+          scale.toFixed(3) + ") rotate(" + (-1.2 + d * 5).toFixed(2) + "deg)";
+        media.style.opacity = mOpacity.toFixed(3);
+        media.style.filter = "saturate(" + (1.05 - Math.min(ad, 1) * 0.2).toFixed(3) + ")" +
+          (ad > 0.04 ? " blur(" + (Math.min(ad, 1) * 0.6).toFixed(2) + "px)" : "");
+        media.style.visibility = mOpacity <= 0.001 ? "hidden" : "visible";
+        slide.style.zIndex = String(10 - Math.round(ad * 2));
+
+        var cOpacity = clamp(1 - ad / 0.55, 0, 1);
+        cOpacity = cOpacity * cOpacity * (3 - 2 * cOpacity);
+        copy.style.opacity = cOpacity.toFixed(3);
+        copy.style.visibility = cOpacity <= 0.001 ? "hidden" : "visible";
+        copy.style.transform = mobile
+          ? "translateX(" + (d * 36).toFixed(1) + "px)"
+          : "translate(" + (d * 46).toFixed(1) + "px,-50%)";
+
+        var wOpacity = clamp(1 - ad * 1.15, 0, 1);
+        word.style.opacity = wOpacity.toFixed(3);
+        word.style.visibility = wOpacity <= 0.001 ? "hidden" : "visible";
+        word.style.transform = "translate(calc(-50% + " + (d * 22).toFixed(2) + "vw),-50%) scale(" +
+          (1 - Math.min(ad, 1) * 0.03).toFixed(3) + ")";
+      });
+      fill.style.width = (p / (total - 1) * 100).toFixed(2) + "%";
+      if (hint) hint.style.opacity = p > 0.12 ? "0" : "1";
+
+      var n = clamp(Math.round(p), 0, total - 1);
+      if (n !== nearest){
+        nearest = n;
+        section.setAttribute("data-current", slides[n].getAttribute("data-slug"));
+        numEl.textContent = "0" + (n + 1);
+        statusEl.textContent = "Estilo " + (n + 1) + " de " + total + ": " + names[n];
+        selBtns.forEach(function(b, i){
+          if (i === n) b.setAttribute("aria-current", "true");
+          else b.removeAttribute("aria-current");
+        });
+        slides.forEach(function(slide, i){
+          slide.setAttribute("aria-hidden", i === n ? "false" : "true");
+          if ("inert" in slide) slide.inert = i !== n;
+        });
+        prevBtn.disabled = n === 0;
+        nextBtn.disabled = n === total - 1;
+      }
+    }
+
+    function tick(){
+      currentP += (targetP - currentP) * 0.15;
+      if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
+      render(currentP);
+      rafId = currentP !== targetP ? requestAnimationFrame(tick) : null;
+    }
+    function kick(){ if (rafId === null) rafId = requestAnimationFrame(tick); }
+
+    function trackSpan(){ return track.offsetHeight - window.innerHeight; }
+    function updateTarget(){
+      var span = trackSpan();
+      var top = track.getBoundingClientRect().top;
+      var progress = span > 0 ? clamp(-top / span, 0, 1) : 0;
+      var next = progress * (total - 1);
+      if (next !== targetP){ targetP = next; kick(); }
+    }
+    function scrollPosFor(i){
+      var trackTop = window.scrollY + track.getBoundingClientRect().top;
+      return trackTop + (i / (total - 1)) * trackSpan();
+    }
+    function goToIndex(i){
+      i = clamp(i, 0, total - 1);
+      window.scrollTo({ top: scrollPosFor(i), behavior: "smooth" });
+    }
+
+    prevBtn.addEventListener("click", function(){ goToIndex(nearest - 1); });
+    nextBtn.addEventListener("click", function(){ goToIndex(nearest + 1); });
+    stage.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight"){ e.preventDefault(); goToIndex(nearest + 1); }
+      else if (e.key === "ArrowLeft"){ e.preventDefault(); goToIndex(nearest - 1); }
+      else if (e.key === "Home"){ e.preventDefault(); goToIndex(0); }
+      else if (e.key === "End"){ e.preventDefault(); goToIndex(total - 1); }
+    });
+
+    /* swipe lateral opcional: arrastar de lado move a rolagem (e o scrub) junto,
+       sem conflitar com a rolagem vertical, que continua nativa */
+    var drag = null;
+    stage.addEventListener("pointerdown", function(e){
+      if (e.target.closest("button")) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: targetP, active: false };
+    });
+    stage.addEventListener("pointermove", function(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.active){
+        if (Math.abs(dx) < 14 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        drag.active = true;
+        try { stage.setPointerCapture(e.pointerId); } catch(err){}
+      }
+      var p = clamp(drag.p - dx / spacing, 0, total - 1);
+      targetP = p;
+      kick();
+      window.scrollTo({ top: scrollPosFor(p), behavior: "instant" });
+    });
+    function endDrag(e){
+      if (!drag || e.pointerId !== drag.id) return;
+      var wasActive = drag.active;
+      drag = null;
+      if (wasActive) goToIndex(Math.round(targetP));
+    }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", function(){ drag = null; });
+
+    window.addEventListener("scroll", updateTarget, { passive: true });
+    var carResize = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(carResize);
+      carResize = setTimeout(function(){ measure(); updateTarget(); render(currentP); }, 120);
+    });
+
+    measure();
+    updateTarget();
+    currentP = targetP;
+    render(currentP);
+  })();
+
+
+  /* assinatura: bolhas subindo, reagindo à velocidade do scroll */
+  var bcv = document.getElementById("bubbles");
+  var bctx = bcv.getContext("2d");
+  var bubbles = [], scrollVel = 0, lastY = window.scrollY, bRaf = null;
+  function sizeBubbles(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    bcv.width = Math.round(window.innerWidth * dpr);
+    bcv.height = Math.round(window.innerHeight * dpr);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawnBubble(anywhere){
+    return {
+      x: Math.random() * window.innerWidth,
+      y: anywhere ? Math.random() * window.innerHeight : window.innerHeight + 14,
+      r: 1.4 + Math.random() * 4.6,
+      s: 0.25 + Math.random() * 0.75,
+      ph: Math.random() * Math.PI * 2,
+      a: 0.12 + Math.random() * 0.3
+    };
+  }
+  function bubbleLoop(){
+    bctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    scrollVel *= 0.92;
+    var boost = Math.min(3.2, Math.abs(scrollVel) * 0.045);
+    bubbles.forEach(function(b, idx){
+      b.y -= b.s + boost * (0.5 + b.r * 0.16);
+      b.ph += 0.012;
+      var x = b.x + Math.sin(b.ph) * 9;
+      if (b.y < -16) bubbles[idx] = spawnBubble(false);
+      var g = bctx.createRadialGradient(x - b.r * .35, b.y - b.r * .35, b.r * .1, x, b.y, b.r);
+      g.addColorStop(0, "rgba(255,236,196," + (b.a + .18) + ")");
+      g.addColorStop(.55, "rgba(242,181,68," + b.a * .5 + ")");
+      g.addColorStop(1, "rgba(242,181,68,0)");
+      bctx.fillStyle = g;
+      bctx.beginPath();
+      bctx.arc(x, b.y, b.r, 0, Math.PI * 2);
+      bctx.fill();
+      bctx.strokeStyle = "rgba(255,224,170," + b.a * .8 + ")";
+      bctx.lineWidth = .7;
+      bctx.stroke();
+    });
+    bRaf = requestAnimationFrame(bubbleLoop);
+  }
+  if (!reduced){
+    sizeBubbles();
+    var count = window.innerWidth <= 900 ? 22 : 38;
+    for (var b = 0; b < count; b++) bubbles.push(spawnBubble(true));
+    bubbleLoop();
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){ if (bRaf) cancelAnimationFrame(bRaf); bRaf = null; }
+      else if (!bRaf) bubbleLoop();
+    });
+  }
+
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    scrollVel = y - lastY;
+    lastY = y;
+    if (!reduced) onScroll();
+    parallax();
+  }, { passive: true });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      resize();
+      if (!reduced){ sizeBubbles(); onScroll(); }
+    }, 120);
+  });
+
+  preload();
+  if (reduced){
+    bands.forEach(function(band, idx){
+      band.setAttribute("aria-hidden", idx === 2 ? "false" : "true");
+    });
+  }
+})();
+</script>
+</body>
+</html>
